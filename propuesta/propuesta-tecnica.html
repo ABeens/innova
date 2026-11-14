@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Innova · Propuesta técnica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 20mm 20mm 22mm; }
+  @page :first { margin: 0; }
+  :root {
+    --ink: #0A0B24; --ink2: #2A2B4F; --muted: #64658A; --line: #E3E2EE;
+    --violet: #5C3FBA; --violet-l: #EEE9FF; --lime: #E7FC59; --green: #2F8A55; --coral: #D9573F;
+    --serif: "Instrument Serif", Georgia, serif; --sans: "Outfit", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: var(--sans); font-weight: 300; color: var(--ink2); font-size: 10.5pt; line-height: 1.55; }
+  b, strong { font-weight: 500; color: var(--ink); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); margin: 0; line-height: 1.05; }
+  h2 { font-size: 30pt; margin-bottom: 4mm; }
+  h2 em, h1 em { font-style: italic; color: var(--violet); }
+  h3 { font-size: 17pt; margin: 9mm 0 3mm; }
+  p { margin: 0 0 3mm; }
+  .kicker { font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--violet); font-weight: 500; margin-bottom: 3mm; }
+  .intro { font-size: 12pt; color: var(--muted); max-width: 150mm; margin-bottom: 7mm; }
+
+  /* portada */
+  .cover { height: 297mm; background: var(--ink); color: #EEEDF7; padding: 26mm 22mm; position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; }
+  .cover .glow { position: absolute; width: 160mm; height: 160mm; border-radius: 50%; background: radial-gradient(circle, rgba(109,79,209,.55), transparent 65%); top: -50mm; right: -50mm; }
+  .cover svg { position: absolute; left: 10mm; right: 10mm; top: 70mm; width: 190mm; opacity: .9; }
+  .cover .top { position: relative; font-size: 8.5pt; letter-spacing: .22em; text-transform: uppercase; color: #A98CFF; font-weight: 500; }
+  .cover .bottom { position: relative; margin-top: auto; }
+  .cover h1 { color: #EEEDF7; font-size: 78pt; line-height: .9; }
+  .cover .sub { font-family: var(--serif); font-size: 26pt; margin: 4mm 0 8mm; color: #EEEDF7; }
+  .cover .sub em { color: var(--lime); font-style: italic; }
+  .cover .meta { display: flex; gap: 12mm; border-top: 1px solid rgba(238,237,247,.2); padding-top: 5mm; font-size: 9.5pt; color: #9C9DC0; }
+  .cover .meta b { display: block; color: #EEEDF7; font-weight: 400; }
+  .map .link { fill: none; stroke: rgba(169,140,255,.35); stroke-width: 1; }
+  .map .city { fill: #EEEDF7; }
+  .map .ring { fill: none; stroke: rgba(169,140,255,.6); }
+  .map .label { fill: #9C9DC0; font: 400 10px var(--sans); }
+  .map .label.hot { fill: #EEEDF7; font-weight: 500; }
+  .map .hl { fill: none; stroke: var(--lime); stroke-width: 1.6; }
+
+  section { break-before: page; }
+  section.first { break-before: auto; }
+  section.flow { break-before: auto; margin-top: 14mm; }
+
+  /* resumen */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin: 6mm 0 8mm; }
+  .three > div { border-top: 2px solid var(--ink); padding-top: 4mm; }
+  .three .n { font-family: var(--serif); font-style: italic; color: var(--violet); font-size: 22pt; line-height: 1; display: block; margin-bottom: 2mm; }
+  .three b { display: block; font-size: 11.5pt; margin-bottom: 1.5mm; }
+  .three p { color: var(--muted); font-size: 9.5pt; margin: 0; }
+  .callout { background: var(--violet-l); border-radius: 4mm; padding: 6mm 7mm; }
+  .callout p { margin: 0; color: var(--ink2); }
+
+  /* tareas */
+  .prio { display: flex; align-items: center; gap: 3mm; margin: 8mm 0 3mm; }
+  .prio h3 { margin: 0; }
+  .tag { font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; padding: 1.2mm 3mm; border-radius: 10mm; }
+  .tag.alta { background: var(--coral); color: #fff; }
+  .tag.media { background: var(--violet); color: #fff; }
+  .tag.baja { background: var(--line); color: var(--ink2); }
+  .when { color: var(--muted); font-size: 9.5pt; margin-left: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  td { vertical-align: top; padding: 2.3mm 0; border-bottom: 1px solid var(--line); }
+  tr:first-child td { border-top: 1px solid var(--ink); }
+  td.num { width: 10mm; font-family: var(--serif); font-style: italic; color: var(--violet); font-size: 14pt; line-height: 1.1; }
+  td.what { width: 62mm; padding-right: 5mm; }
+  td.what b { font-size: 10.5pt; }
+  td.why { color: var(--muted); font-size: 9.5pt; }
+  tr { break-inside: avoid; }
+
+  /* proyecto */
+  .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; margin-top: 3mm; }
+  .feat div { padding: 3mm 0; border-top: 1px solid var(--line); break-inside: avoid; }
+  .feat b { display: block; }
+  .feat span { color: var(--muted); font-size: 9.5pt; }
+  .steps { list-style: none; padding: 0; margin: 3mm 0 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 4mm 12mm; break-inside: avoid; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 7mm; height: 7mm; border-radius: 50%; border: 1px solid var(--violet); color: var(--violet); font-size: 8.5pt; font-weight: 500; display: grid; place-items: center; }
+  .steps b { display: block; }
+  .steps span { color: var(--muted); font-size: 9.5pt; }
+  .arch { display: flex; align-items: center; margin: 5mm 0 6mm; break-inside: avoid; }
+  .node { border: 1px solid var(--line); border-radius: 3mm; padding: 4mm 5mm; text-align: center; flex: none; width: 44mm; }
+  .node.main { border-color: var(--violet); background: var(--violet-l); }
+  .node b { display: block; font-family: var(--serif); font-weight: 400; font-size: 14pt; }
+  .node span { font-size: 8.5pt; color: var(--muted); }
+  .wire { flex: 1; height: 1px; background: var(--violet); position: relative; }
+  .wire::after { content: ""; position: absolute; right: -1px; top: -3px; border-left: 6px solid var(--violet); border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; }
+  .costs { width: 100%; margin-top: 3mm; }
+  .costs td { padding: 2.4mm 0; font-size: 9.5pt; }
+  .costs td:last-child { text-align: right; font-weight: 500; color: var(--ink); white-space: nowrap; padding-left: 6mm; }
+  .note { font-size: 8.5pt; color: var(--muted); margin-top: 2mm; }
+
+  /* fases */
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 5mm; }
+  .phase { border-radius: 4mm; padding: 5mm; background: #F6F5FB; break-inside: avoid; }
+  .phase .n { font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--violet); font-weight: 600; }
+  .phase h4 { font-family: var(--serif); font-weight: 400; font-size: 15pt; margin: 1.5mm 0 2.5mm; color: var(--ink); line-height: 1.1; }
+  .phase ul { margin: 0; padding-left: 4mm; font-size: 9.5pt; color: var(--ink2); }
+  .phase li { margin-bottom: 1mm; }
+  .end { margin-top: 12mm; padding-top: 5mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="cover">
+  <div class="glow"></div>
+  <svg class="map" id="map" viewBox="40 20 690 430" aria-hidden="true"></svg>
+  <div class="top">Innova Venezuela · Propuesta técnica</div>
+  <div class="bottom">
+    <h1>Innova</h1>
+    <p class="sub"><em>Conectar ideas</em> que se necesitan</p>
+    <div class="meta">
+      <div><b>Fecha</b>Noviembre 2026</div>
+      <div><b>Contenido</b>Página web, app, tiendas y servidor</div>
+    </div>
+  </div>
+</div>
+
+<!-- RESUMEN -->
+<section class="first">
+  <p class="kicker">Resumen</p>
+  <h2>Lo que proponemos, <em>en una página</em></h2>
+  <p class="intro">Este documento explica, sin tecnicismos, qué hay que hacer para que Innova llegue a más gente y funcione en cualquier teléfono. Son tres frentes de trabajo.</p>
+  <div class="three">
+    <div><span class="n">1</span><b>Mejorar la página web</b><p>Que innovavenezuela.com se vea bien al compartirla, mida los registros y funcione mejor en el celular.</p></div>
+    <div><span class="n">2</span><b>Publicar la app</b><p>Llevar la app de Innova a App Store y Play Store para que cualquiera la descargue gratis.</p></div>
+    <div><span class="n">3</span><b>Montar el servidor</b><p>Un lugar central en AWS para que todos vean la misma información, con respaldos diarios.</p></div>
+  </div>
+  <div class="callout"><p><b>Lo más urgente:</b> los cambios de alta prioridad de la página web, para que estén listos antes de las expos de diciembre (Ciudad Inteligente el 3 y 4, y Agrotech el 10 y 11).</p></div>
+</section>
+
+<!-- WEB -->
+<section class="flow">
+  <p class="kicker">Frente 1</p>
+  <h2>La página <em>innovavenezuela.com</em></h2>
+  <p class="intro">La página funciona bien y no tiene enlaces rotos. Lo que le falta es verse bien al compartirla, saber quién se registra y funcionar mejor en el celular, que es desde donde llega casi toda la gente de Instagram.</p>
+
+  <div class="prio"><span class="tag alta">Alta</span><h3>Antes de las expos</h3><span class="when">Afectan cuánta gente se entera y se registra</span></div>
+  <table>
+    <tr><td class="num">01</td><td class="what"><b>Que el enlace se vea bonito al compartirlo</b></td><td class="why">Hoy, al pegar el enlace en WhatsApp o Instagram, sale sin foto ni descripción. Cada página tendrá su imagen y su texto, y así la gente le da clic mucho más.</td></tr>
+    <tr><td class="num">02</td><td class="what"><b>Saber cuánta gente se registra por los anuncios</b></td><td class="why">Los anuncios de Instagram solo saben quién visitó la página. Contar cada registro y postulación permite invertir la publicidad donde sí funciona.</td></tr>
+    <tr><td class="num">03</td><td class="what"><b>Un buen resumen en Google</b></td><td class="why">Una frase corta por página, con fecha, lugar y "entrada libre", para que el resultado en Google sea claro y atractivo.</td></tr>
+    <tr><td class="num">04</td><td class="what"><b>Todo visible en el celular</b></td><td class="why">Hay una sección que dice "Pasa el cursor para ver más", pero en el teléfono no hay cursor. Se mostrará siempre o con un toque.</td></tr>
+    <tr><td class="num">05</td><td class="what"><b>Una sola fecha para Innova 2027</b></td><td class="why">Hoy aparecen dos fechas distintas. Usar una sola evita confusión con el evento principal.</td></tr>
+  </table>
+
+  <div class="prio"><span class="tag media">Media</span><h3>Próximas semanas</h3><span class="when">Más visibilidad, medición y confianza</span></div>
+  <table>
+    <tr><td class="num">06</td><td class="what"><b>Medir de dónde llega la gente</b></td><td class="why">Conectar las herramientas gratuitas de Google para saber cuántos llegan desde el buscador y qué canal trae más registros.</td></tr>
+    <tr><td class="num">07</td><td class="what"><b>Las expos destacadas en Google</b></td><td class="why">Que los eventos aparezcan con su fecha y lugar directamente en los resultados de búsqueda.</td></tr>
+    <tr><td class="num">08</td><td class="what"><b>Botón de WhatsApp y más redes</b></td><td class="why">Una vía rápida para dudas de expositores y visitantes, y enlaces a las demás redes de Innova.</td></tr>
+    <tr><td class="num">09</td><td class="what"><b>Enlaces marcados por campaña</b></td><td class="why">Usar siempre enlaces que indiquen de dónde viene cada visita (bio, historias, anuncios, correo) para comparar canales.</td></tr>
+    <tr><td class="num">10</td><td class="what"><b>Explicar qué se paga</b></td><td class="why">Las expos son gratis. "Reportar un pago" debe decir qué se paga, cuánto y por qué canales oficiales.</td></tr>
+    <tr><td class="num">11</td><td class="what"><b>Privacidad más clara</b></td><td class="why">Contar en la política de privacidad qué herramientas de medición se usan y cómo desactivarlas.</td></tr>
+    <tr><td class="num">12</td><td class="what"><b>Un solo aviso de Innova LAUNCH</b></td><td class="why">El mismo mensaje aparece dos veces. Dejarlo una vez, con un botón "Cerrar" más claro.</td></tr>
+  </table>
+
+  <div class="prio"><span class="tag baja">Baja</span><h3>Mantenimiento</h3><span class="when">Un sitio más limpio y seguro</span></div>
+  <table>
+    <tr><td class="num">13</td><td class="what"><b>Cerrar una puerta de ataque</b></td><td class="why">Desactivar una función de WordPress que los atacantes usan para adivinar contraseñas y que el sitio no necesita.</td></tr>
+    <tr><td class="num">14</td><td class="what"><b>Quitar restos que no se usan</b></td><td class="why">Partes de la plantilla pensadas para blogs que no aportan nada y muestran detalles internos.</td></tr>
+    <tr><td class="num">15</td><td class="what"><b>Pequeños detalles</b></td><td class="why">Títulos más descriptivos para cada expo, con fecha y ciudad, y quitar textos sueltos.</td></tr>
+    <tr><td class="num">16</td><td class="what"><b>Respaldar las cifras</b></td><td class="why">Dar contexto a "100.000 personas esperadas" y nombrar los países invitados. La prensa y los aliados confían más en datos concretos.</td></tr>
+  </table>
+</section>
+
+<!-- APP + TIENDAS -->
+<section>
+  <p class="kicker">Frente 2</p>
+  <h2>La app y su <em>publicación</em></h2>
+  <p class="intro">La app conecta emprendedores, proyectos y sponsors según su afinidad y acompaña cada conexión hasta que da resultados. Ya existe una primera versión funcional.</p>
+
+  <h3>Lo que incluye la app</h3>
+  <div class="feat">
+    <div><b>Inicio</b><span>Cuenta regresiva a la próxima expo y las mejores conexiones sugeridas.</span></div>
+    <div><b>Directorio</b><span>Emprendedores y proyectos, con búsqueda y filtro por interés.</span></div>
+    <div><b>Afinidad explicada</b><span>Un porcentaje de 0 a 100 % con las razones de por qué encajan.</span></div>
+    <div><b>Doble aceptación</b><span>Los datos de contacto solo se comparten cuando ambas partes aceptan.</span></div>
+    <div><b>Seguimiento</b><span>Cada conexión muestra su etapa: propuesta, contactados, conversando, concretada.</span></div>
+    <div><b>Impacto para sponsors</b><span>Cada sponsor ve qué conexiones avanzaron gracias a su apoyo.</span></div>
+  </div>
+
+  <h3>Cómo llega a App Store y Play Store</h3>
+  <ol class="steps">
+    <li><b>Cuentas de desarrollador a nombre de Innova</b><span>Apple cobra una cuota anual y Google un pago único. Conviene abrirlas a nombre de la organización.</span></li>
+    <li><b>La ficha de la app</b><span>Ícono, capturas de pantalla, descripción, política de privacidad y un correo de soporte.</span></li>
+    <li><b>Pruebas con un grupo pequeño</b><span>El equipo y algunos emprendedores la usan primero para encontrar detalles antes de abrirla al público.</span></li>
+    <li><b>Revisión de Apple y Google</b><span>Cada tienda revisa la app antes de aprobarla. Suele tardar de unos días a un par de semanas.</span></li>
+    <li><b>Publicación</b><span>Cualquiera puede buscar "Innova" y descargarla gratis. Las actualizaciones llegan solas.</span></li>
+  </ol>
+</section>
+
+<!-- SERVIDOR -->
+<section>
+  <p class="kicker">Frente 3</p>
+  <h2>El servidor en <em>AWS</em></h2>
+  <p class="intro">Hoy la información vive dentro de cada teléfono. Para que todos vean los mismos datos, la llevamos a un servidor en AWS (los servidores de Amazon), empezando pequeño y creciendo solo si hace falta.</p>
+
+  <div class="arch">
+    <div class="node"><b>La app</b><span>en cada teléfono</span></div>
+    <div class="wire"></div>
+    <div class="node main"><b>Servidor Innova</b><span>en AWS</span></div>
+    <div class="wire"></div>
+    <div class="node"><b>Base de datos</b><span>con respaldo diario</span></div>
+  </div>
+
+  <h3>Lo que lleva</h3>
+  <div class="feat">
+    <div><b>Servidor de la app</b><span>Recibe lo que hace cada persona en la app y responde al instante.</span></div>
+    <div><b>Base de datos</b><span>Guarda emprendedores, proyectos, sponsors y conexiones en un solo lugar.</span></div>
+    <div><b>Cuentas y acceso</b><span>Cada persona entra con su correo y ve solo lo que le corresponde.</span></div>
+    <div><b>Respaldos automáticos</b><span>Copias diarias para que nada se pierda, aunque falle algo.</span></div>
+    <div><b>Avisos por correo</b><span>Notificaciones cuando alguien quiere conocerte o una conexión avanza.</span></div>
+    <div><b>Dirección segura</b><span>Un subdominio de Innova con conexión cifrada (el candado del navegador).</span></div>
+  </div>
+
+  <h3>Próximos pasos</h3>
+  <div class="phases">
+    <div class="phase"><span class="n">Fase 1 · Ya</span><h4>Página web</h4><ul><li>Los 5 cambios de prioridad alta</li><li>Listos antes del 3 de diciembre</li></ul></div>
+    <div class="phase"><span class="n">Fase 2</span><h4>Servidor</h4><ul><li>Montar el servidor en AWS</li><li>Conectar la app con cuentas reales</li><li>Cambios web de prioridad media</li></ul></div>
+    <div class="phase"><span class="n">Fase 3</span><h4>Tiendas</h4><ul><li>Pruebas con un grupo pequeño</li><li>Publicación en App Store y Play Store</li></ul></div>
+  </div>
+
+</section>
+
+<script>
+  // Mapa estático de la portada (mismas ciudades que el sitio)
+  const C = {
+    maracaibo: [-71.64, 10.65, "Maracaibo", "l", 1], coro: [-69.67, 11.40, "Coro", "r"], barquisimeto: [-69.32, 10.07, "Barquisimeto", "b", 1],
+    merida: [-71.15, 8.59, "Mérida", "l"], sancristobal: [-72.23, 7.77, "San Cristóbal", "b"], barinas: [-70.20, 8.62, "Barinas", "r"],
+    valencia: [-68.00, 10.16, "Valencia", "tl", 1], maracay: [-67.60, 10.25, "", ""], caracas: [-66.90, 10.49, "Caracas", "r", 1],
+    sanfernando: [-67.47, 7.89, "San Fernando", "r"], puertoayacucho: [-67.62, 5.66, "Puerto Ayacucho", "r"], barcelona: [-64.69, 10.13, "Barcelona", "b"],
+    cumana: [-64.17, 10.45, "Cumaná", "t"], maturin: [-63.18, 9.75, "Maturín", "r"], ciudadbolivar: [-63.55, 8.12, "Ciudad Bolívar", "l"],
+    ciudadguayana: [-62.65, 8.30, "Ciudad Guayana", "b", 1],
+  };
+  const L = [["caracas","valencia"],["valencia","barquisimeto"],["barquisimeto","maracaibo"],["maracaibo","merida"],["merida","sancristobal"],["barinas","merida"],["barinas","valencia"],["coro","barquisimeto"],["valencia","maracay"],["maracay","caracas"],["caracas","barcelona"],["barcelona","cumana"],["cumana","maturin"],["maturin","ciudadguayana"],["ciudadguayana","ciudadbolivar"],["caracas","sanfernando"],["sanfernando","puertoayacucho"],["caracas","maracaibo"],["caracas","ciudadguayana"],["valencia","ciudadbolivar"],["coro","caracas"]];
+  const P = (lon, lat) => [(lon + 73.6) * 60, (12.6 - lat) * 60];
+  let s = "";
+  L.forEach(([a, b], i) => {
+    const [x1, y1] = P(C[a][0], C[a][1]), [x2, y2] = P(C[b][0], C[b][1]);
+    const dx = x2 - x1, dy = y2 - y1;
+    const cx = (x1 + x2) / 2 - dy * .22, cy = (y1 + y2) / 2 + dx * .22 - Math.hypot(dx, dy) * .08;
+    s += `<path class="${i % 4 === 0 ? "hl" : "link"}" d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}"/>`;
+  });
+  Object.values(C).forEach(([lon, lat, name, pos, hot]) => {
+    const [x, y] = P(lon, lat);
+    if (hot) s += `<circle class="ring" cx="${x}" cy="${y}" r="7"/>`;
+    s += `<circle class="city" cx="${x}" cy="${y}" r="${hot ? 3.2 : 2.2}"/>`;
+    if (name) {
+      const o = { l: [-9, 4, "end"], r: [9, 4, "start"], b: [0, 17, "middle"], t: [0, -10, "middle"], tl: [-8, -7, "end"] }[pos];
+      s += `<text class="label${hot ? " hot" : ""}" x="${x + o[0]}" y="${y + o[1]}" text-anchor="${o[2]}">${name}</text>`;
+    }
+  });
+  document.getElementById("map").innerHTML = s;
+</script>
+</body>
+</html>

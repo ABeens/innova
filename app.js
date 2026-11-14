@@ -3,7 +3,6 @@
   const slides = [...document.querySelectorAll(".slide")];
   const total = slides.length;
   const $ = (id) => document.getElementById(id);
-  const pad = (n) => String(n).padStart(2, "0");
   let current = 0;
 
   /* ---------- Mapa animado de Venezuela ---------- */
@@ -134,32 +133,25 @@
   frames.forEach(renderFrame);
   const stopVideos = (slide) => slide.querySelectorAll(".frame iframe").forEach((f) => renderFrame(f.parentElement));
 
-  /* ---------- Índice ---------- */
-  const tocList = $("tocList");
-  slides.forEach((s, i) => {
-    const li = document.createElement("li");
-    if (s.classList.contains("chapter")) li.className = "chap";
-    li.innerHTML = `<button type="button"><span>${pad(i + 1)}</span>${s.dataset.title}</button>`;
-    li.firstChild.addEventListener("click", () => { closeToc(); goTo(i); });
-    tocList.appendChild(li);
+  /* ---------- Puntos de navegación ---------- */
+  const dotsEl = $("dots");
+  const dots = slides.map((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "dot-btn";
+    b.setAttribute("aria-label", (i + 1) + ". " + s.dataset.title);
+    b.title = s.dataset.title;
+    b.addEventListener("click", () => goTo(i));
+    dotsEl.appendChild(b);
+    return b;
   });
-  const drawer = $("drawer");
-  const openToc = () => { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); };
-  const closeToc = () => { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); };
-  $("openToc").addEventListener("click", openToc);
-  $("closeToc").addEventListener("click", closeToc);
-  drawer.addEventListener("click", (e) => { if (e.target === drawer) closeToc(); });
 
-  /* ---------- Indicadores ---------- */
-  $("total").textContent = pad(total);
   function updateHud(i) {
     current = i;
-    $("cur").textContent = pad(i + 1);
-    $("where").textContent = slides[i].dataset.title;
     $("progress").style.width = ((i + 1) / total) * 100 + "%";
     $("prev").disabled = i === 0;
     $("next").disabled = i === total - 1;
-    [...tocList.children].forEach((li, k) => li.firstChild.classList.toggle("cur", k === i));
+    dots.forEach((d, k) => d.classList.toggle("cur", k === i));
     if (history.replaceState) history.replaceState(null, "", "#" + (i + 1));
   }
 
@@ -274,8 +266,6 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === "Escape") return closeToc();
-    if (drawer.classList.contains("open")) return;
     if (mode !== "deck") return;
     const next = ["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"];
     const prev = ["ArrowLeft", "ArrowUp", "PageUp", "Backspace"];
@@ -284,13 +274,12 @@
     else if (prev.includes(e.key)) { e.preventDefault(); goTo(current - 1); }
     else if (e.key === "Home") goTo(0);
     else if (e.key === "End") goTo(total - 1);
-    else if (e.key.toLowerCase() === "i") openToc();
   });
 
   // Rueda o trackpad en la vista de diapositivas
   let wheelLock = 0;
   window.addEventListener("wheel", (e) => {
-    if (mode !== "deck" || drawer.classList.contains("open")) return;
+    if (mode !== "deck") return;
     const s = slides[current];
     const canScroll = s.scrollHeight > s.clientHeight + 4;
     if (canScroll) {
