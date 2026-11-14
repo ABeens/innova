@@ -125,7 +125,13 @@
     btn.setAttribute("aria-label", "Reproducir: " + title);
     btn.innerHTML = `<img alt="" loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><i></i>`;
     btn.addEventListener("click", () => {
-      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      // Abierto desde el disco (file://) YouTube no permite incrustar: se abre en YouTube.
+      if (location.protocol === "file:") {
+        window.open("https://www.youtube.com/watch?v=" + id, "_blank", "noopener");
+        return;
+      }
+      const origin = encodeURIComponent(location.origin);
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&origin=${origin}" title="${title}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     });
     frame.appendChild(btn);
   }
