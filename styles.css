@@ -266,6 +266,8 @@ h1 em, h2 em, .tagline em { font-style: italic; color: var(--lime); }
 .dot-btn:hover::after { background: var(--muted); }
 .dot-btn.cur::after { width: 22px; background: var(--lime); }
 
+.apk-meta { margin: 16px 0 0; font-size: 13px; color: var(--faint); letter-spacing: .04em; }
+
 /* propuesta */
 .chips { list-style: none; margin: 0 0 5vh; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .chips li { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); font-size: 15px; color: var(--paper); }

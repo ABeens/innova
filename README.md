@@ -2,7 +2,7 @@
 
 Informe de Innova para GitHub Pages. Es HTML, CSS y JS sin build.
 
-Son 6 diapositivas: portada, cómo funciona, video del flujo, lo que ofrece la app, video de la app y la propuesta técnica en PDF para descargar.
+Son 7 diapositivas: portada, cómo funciona, video del flujo, lo que ofrece la app, video de la app, descarga del APK y la propuesta técnica en PDF.
 
 Tiene dos vistas que se eligen solas según el dispositivo:
 
@@ -31,6 +31,18 @@ msedge --headless --no-pdf-header-footer --virtual-time-budget=8000 --print-to-p
 ```
 
 También sirve abrirlo en el navegador e imprimir como PDF, con "Gráficos de fondo" activado y sin encabezados.
+
+## APK para Android
+
+Copia el APK de release en `descargas/innova.apk` (ese nombre exacto). El botón "Descargar APK" apunta ahí.
+
+```bash
+cd ../app
+flutter build apk --release
+cp build/app/outputs/flutter-apk/app-release.apk ../sitio-web/descargas/innova.apk
+```
+
+GitHub no acepta archivos de más de 100 MB. Si cambia la versión, actualiza el texto "Versión 0.1.0" en `index.html`.
 
 ## Videos de YouTube
 
