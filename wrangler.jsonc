@@ -1,0 +1,15 @@
+{
+  // Sitio del informe como Worker de solo archivos estáticos (sin código).
+  // Publica con: pnpm dlx wrangler deploy  (desde esta carpeta)
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "innova-informe",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  }
+}

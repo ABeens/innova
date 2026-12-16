@@ -1,6 +1,6 @@
 # Innova · informe web
 
-Informe de Innova para GitHub Pages. Es HTML, CSS y JS sin build.
+Informe de Innova, publicado en Cloudflare. Es HTML, CSS y JS sin build.
 
 Son 7 diapositivas: portada, cómo funciona, video del flujo, lo que ofrece la app, video de la app, descarga del APK y la propuesta técnica en PDF.
 
@@ -55,12 +55,28 @@ window.VIDEOS = {
 };
 ```
 
-## Publicar en GitHub Pages
+## Publicar en Cloudflare
 
-1. Crea un repo en GitHub y súbelo:
-   ```bash
-   git remote add origin https://github.com/<usuario>/<repo>.git
-   git push -u origin main
-   ```
-2. En el repo: Settings > Pages > Source: "Deploy from a branch", rama `main`, carpeta `/ (root)`.
-3. En un par de minutos queda en `https://<usuario>.github.io/<repo>/`.
+El sitio se publica como un Worker de solo archivos estáticos (`wrangler.jsonc`). Lo que no se sube está en `.assetsignore`.
+
+```bash
+cd sitio-web
+pnpm dlx wrangler login     # una sola vez
+pnpm dlx wrangler deploy
+```
+
+Queda en `https://innova-informe.<tu-subdominio>.workers.dev`.
+
+### Que solo entre la gente de Innova
+
+En el panel de Cloudflare: **Zero Trust > Access > Applications > Add an application > Self-hosted**.
+
+1. Dominio: el `workers.dev` del sitio (o el dominio propio si lo conectas).
+2. Política: **Allow**, regla **Emails** con los correos de Innova (o **Emails ending in** `@innovavenezuela.com`).
+3. Método de acceso: **One-time PIN**. Cada persona recibe un código en su correo.
+
+El plan gratis de Zero Trust cubre hasta 50 personas.
+
+### Límite del APK
+
+Cloudflare no sirve archivos estáticos de más de 25 MiB. Si `descargas/innova.apk` pasa de eso, súbelo a un bucket de R2 y cambia el enlace del botón "Descargar APK" en `index.html`. Para reducirlo, compílalo por arquitectura con `flutter build apk --release --split-per-abi` y sube `app-arm64-v8a-release.apk`.
